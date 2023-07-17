@@ -9,7 +9,6 @@ dijkstra's algorithm
 
 #define SIZE 6
 
-
 // Function to find the vertex with the minimum distance value, from the set of vertices not yet included in the shortest path tree
 
 int minDistance(int dist[], bool visited[]) {
@@ -147,3 +146,196 @@ int main() {
 
     return 0;
 }
+
+0\1 knapsack algorithm
+#include <stdio.h>
+
+#define MAX_ITEMS 100
+
+// Structure to represent an item
+
+typedef struct {
+
+    int value;
+
+    int weight;
+
+} Item;
+
+// Function to find the maximum of two integers
+
+int max(int a, int b) {
+
+    return (a > b) ? a : b;
+
+}
+
+// Function to solve the 0/1 Knapsack problem
+
+int knapsack(int W, Item items[], int n) {
+
+    int dp[MAX_ITEMS + 1][W + 1];
+    
+    // Initialize the dynamic programming table
+
+    for (int i = 0; i <= n; i++) {
+
+        for (int w = 0; w <= W; w++) {
+
+            if (i == 0 || w == 0)
+
+                dp[i][w] = 0;
+
+            else if (items[i - 1].weight <= w)
+
+                dp[i][w] = max(items[i - 1].value + dp[i - 1][w - items[i - 1].weight], dp[i - 1][w]);
+
+            else
+
+                dp[i][w] = dp[i - 1][w];
+
+        }
+
+    }
+    
+    return dp[n][W];
+
+}
+
+int main() {
+
+    Item items[] = {
+
+
+        {60, 10},
+
+        {100, 20},
+
+        {120, 30}
+
+    };
+
+    int n = sizeof(items) / sizeof(items[0]);
+
+    int W = 50; // Knapsack capacity
+    
+    int maxValue = knapsack(W, items, n);
+    
+    printf("Maximum value: %d\n", maxValue);
+
+    return 0;
+}
+
+fractinal knapsack algorithm 
+#include <stdio.h>
+
+#include <stdbool.h>
+
+// Structure to represent an item
+
+typedef struct {
+
+    double value;
+
+    double weight;
+
+} Item;
+
+// Function to find the maximum of two doubles
+
+double max(double a, double b) {
+
+    return (a > b) ? a : b;
+
+}
+
+// Function to compare items based on value per unit weight in descending order
+
+int compareItems(const void* a, const void* b) {
+
+    Item* itemA = (Item*)a;
+
+    Item* itemB = (Item*)b;
+
+    double ratioA = itemA->value / itemA->weight;
+
+    double ratioB = itemB->value / itemB->weight;
+
+    if (ratioA < ratioB)
+
+        return 1;
+
+    else if (ratioA > ratioB
+)
+
+        return -1;
+
+    else
+
+        return 0;
+}
+
+// Function to solve the Fractional Knapsack problem
+
+double fractionalKnapsack(int W, Item items[], int n) {
+
+
+    // Sort items based on value per unit weight
+
+    qsort(items, n, sizeof(Item), compareItems);
+    
+    double totalValue = 0.0;
+
+    int remainingCapacity = W;
+    
+    for (int i = 0; i < n; i++) {
+
+        if (items[i].weight <= remainingCapacity) {
+
+            // Take the whole item
+
+
+            totalValue += items[i].value;
+
+            remainingCapacity -= items[i].weight;
+
+        } else {
+
+            // Take a fraction of the item
+
+            double fraction = (double)remainingCapacity / items[i].weight;
+
+            totalValue += items[i].value * fraction;
+
+            break;
+        }
+
+    }
+    
+    return totalValue;
+
+}
+
+int main() {
+
+    Item items[] = {
+
+        {60, 10},
+
+        {100, 20},
+
+        {120, 30}
+
+    };
+
+    int n = sizeof(items) / sizeof(items[0]);
+
+    int W = 50; // Knapsack capacity
+    
+    double maxValue = fractionalKnapsack(W, items, n);
+    
+    printf("Maximum value: %.2lf\n", maxValue);
+
+    return 0;
+}
+
