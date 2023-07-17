@@ -1212,3 +1212,122 @@ int main() {
 
 }
 
+double hashing
+
+#include <stdio.h>
+
+#include <string.h>
+
+
+#define SIZE 10
+
+
+typedef struct {
+
+    int key;
+
+    char value[50];
+
+} HashEntry;
+
+
+HashEntry hashTable[SIZE];
+
+
+void initializeHashTable() {
+
+    for (int i = 0; i < SIZE; i++) {
+
+        hashTable[i].key = -1;
+
+        strcpy(hashTable[i].value, "");
+
+    }
+
+}
+
+int hashFunction1(int key) {
+
+    return key % SIZE;
+
+}
+
+int hashFunction2(int key) {
+
+    // Choose a secondary hash function that evaluates to a non-zero value
+
+    // and is relatively prime to the size of the hash table (SIZE).
+
+    // For simplicity, we'll use a simple linear probing as the secondary hash function.
+
+    return 7 - (key % 7);
+
+}
+
+void insert(int key, const char* value) {
+
+    int hashIndex = hashFunction1(key);
+
+    int stepSize = hashFunction2(key);
+
+    int i = 0;
+
+    while (hashTable[hashIndex].key != -1) {
+
+        hashIndex = (hashIndex + i * stepSize) % SIZE; // Move to the next index using double hashing
+
+        i++;
+
+    }
+
+    hashTable[hashIndex].key = key;
+
+    strcpy(hashTable[hashIndex].value, value);
+
+}
+
+const char* search(int key) {
+
+    int hashIndex = hashFunction1(key);
+
+    int stepSize = hashFunction2(key);
+
+    int i = 0;
+
+    while (hashTable[hashIndex].key != -1) {
+
+        if (hashTable[hashIndex].key == key) {
+
+            return hashTable[hashIndex].value;
+
+        }
+        hashIndex = (hashIndex + i * stepSize) % SIZE; // Move to the next index using double hashing
+
+        i++;
+    }
+
+    return NULL; // Key not found
+}
+
+int main() {
+
+    initializeHashTable();
+
+    insert(5, "Value 1");
+
+    insert(15, "Value 2");
+
+    insert(25, "Value 3");
+
+    printf("Search result for key 15: %s\n", search(15));
+
+    printf("Search result for key 25: %s\n", search(25));
+
+    printf("Search result for key 35: %s\n", search(35));
+
+
+    return 0;
+
+}
+
+
