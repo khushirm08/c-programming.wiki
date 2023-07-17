@@ -5043,9 +5043,9 @@ table.TableGrid
 
 
 
-Type of Algorithm:5. Brute   force
---
 
+--
+Type of Algorithm:5. Brute   force
 <html xmlns:o="urn:schemas-microsoft-com:office:office"
 xmlns:w="urn:schemas-microsoft-com:office:word"
 xmlns:m="http://schemas.microsoft.com/office/2004/12/omml"
