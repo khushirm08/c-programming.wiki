@@ -1105,3 +1105,110 @@ int main() {
 
     return 0;
 }
+
+
+
+quadratic probing 
+
+#include <stdio.h>
+
+#include <string.h>
+
+
+#define SIZE 10
+
+
+typedef struct {
+
+    int key;
+
+    char value[50];
+
+
+} HashEntry;
+
+HashEntry hashTable[SIZE];
+
+
+void initializeHashTable() {
+
+    for (int i = 0; i < SIZE; i++) {
+
+        hashTable[i].key = -1;
+
+        strcpy(hashTable[i].value, "");
+
+    }
+
+}
+
+
+int hashFunction(int key) {
+
+    return key % SIZE;
+
+}
+
+void insert(int key, const char* value) {
+
+    int hashIndex = hashFunction(key);
+
+    int i = 1;
+
+    while (hashTable[hashIndex].key != -1) {
+
+        hashIndex = (hashIndex + i * i) % SIZE; // Move to the next index using quadratic probing
+
+        i++;
+
+    }
+
+    hashTable[hashIndex].key = key;
+
+    strcpy(hashTable[hashIndex].value, value);
+
+}
+
+const char* search(int key) {
+
+    int hashIndex = hashFunction(key);
+
+    int i = 1;
+
+    while (hashTable[hashIndex].key != -1) {
+
+        if (hashTable[hashIndex].key == key) {
+
+            return hashTable[hashIndex].value;
+
+        }
+        hashIndex = (hashIndex + i * i) % SIZE; // Move to the next index using quadratic probing
+
+        i++;
+    }
+
+    return NULL; // Key not found
+}
+
+int main() {
+
+    initializeHashTable();
+
+
+    insert(5, "Value 1");
+
+    insert(15, "Value 2");
+
+    insert(25, "Value 3");
+
+
+    printf("Search result for key 15: %s\n", search(15));
+
+    printf("Search result for key 25: %s\n", search(25));
+
+    printf("Search result for key 35: %s\n", search(35));
+
+    return 0;
+
+}
+
