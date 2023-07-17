@@ -812,8 +812,9 @@ return 0;
 
 
 
- }
+ 
 --
+}
 Type of Algorithm: 2. Iterative
 <html xmlns:o="urn:schemas-microsoft-com:office:office"
 xmlns:w="urn:schemas-microsoft-com:office:word"
@@ -2649,10 +2650,11 @@ void printArray(int arr[], int   size)
         printArray(arr, size);     
 
 
-        return 0;  
+      
 
  
 --
+  return 0;  
 }
 <<html xmlns:o="urn:schemas-microsoft-com:office:office"
 xmlns:w="urn:schemas-microsoft-com:office:word"
@@ -4275,9 +4277,9 @@ else
 
 
 
-  }
+  
 --
-
+}
 
 
 
@@ -6211,11 +6213,12 @@ else
 
 
 
-    return 0;
-
+    
 
 
 --
+return 0;
+
 }
 <html xmlns:o="urn:schemas-microsoft-com:office:office"
 xmlns:w="urn:schemas-microsoft-com:office:word"
