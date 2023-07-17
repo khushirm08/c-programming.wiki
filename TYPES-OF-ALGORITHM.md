@@ -806,7 +806,7 @@ printf   ("Minimum element in an array : %d\n", min);
 printf   ("Maximum element in an array : %d\n", max);   
  
 
-return 0;  
+ 
 
 
 
@@ -814,6 +814,7 @@ return 0;
 
  
 --
+return 0; 
 }
 Type of Algorithm: 2. Iterative
 <html xmlns:o="urn:schemas-microsoft-com:office:office"
