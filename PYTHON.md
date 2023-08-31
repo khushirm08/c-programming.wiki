@@ -298,4 +298,25 @@ for line in pattern:
 
     print(line)
 
+using break statement 
+numbers = []
+while len(numbers) < 10:
+    try:
+        num = int(input(f"Enter number {len(numbers) + 1}: "))
+        numbers.append(num)
+    except ValueError:
+        print("Invalid input. Please enter a valid number.")
+
+    # Check if 6 is entered
+    if num == 6:
+        print("Number 6 was entered.")
+        break
+
+# Check if 6 is among the numbers
+if 6 in numbers:
+    # Print numbers 1 to 5
+    for i in range(1, 6):
+        print(i)
+else:
+    print("Number 6 was not entered.")
 
