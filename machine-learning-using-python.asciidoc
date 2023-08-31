@@ -1,3 +1,4 @@
+linear regression with random number generation
 import numpy as np
 
 np.random.seed(42)  # For reproducibility
@@ -11,18 +12,17 @@ y = 2 * x + 1 + np.random.normal(0, 2, num_points)  # Generating y values with n
 from sklearn.linear_model import LinearRegression
 
 
-# Reshape the x array to a 2D array (required by scikit-learn)
 
 x_reshaped = x.reshape(-1, 1)
 
 
-# Create and fit the linear regression model
+
 
 model = LinearRegression()
 
 model.fit(x_reshaped, y)
 
-# Get the slope and intercept of the fitted line
+
 
 slope = model.coef_[0]
 
@@ -44,3 +44,112 @@ plt.title('Linear Regression')
 plt.legend()
 
 plt.show()
+
+
+linear regression (excel  sheet)
+import pandas as pd
+import matplotlib.pyplot as plt
+from sklearn.linear_model import LinearRegression
+
+# Read the CSV file
+data = pd.read_csv("/content/sample_data/xandy.csv")
+
+# Extract the 'X' and 'Y' columns
+x = data['X']
+y = data['Y']
+
+# Reshape the x array to a 2D array (required by scikit-learn)
+x_reshaped = x.values.reshape(-1, 1)
+
+# Create and fit the linear regression model
+model = LinearRegression()
+model.fit(x_reshaped, y)
+
+# Get the slope and intercept of the fitted line
+slope = model.coef_[0]
+intercept = model.intercept_
+
+# Scatter plot and fitted line
+plt.scatter(x, y, label="Data")
+plt.plot(x, slope * x + intercept, color='red', label="Fitted Line")
+plt.xlabel('X')
+plt.ylabel('Y')
+plt.title('Linear Regression')
+plt.legend()
+plt.show()
+
+
+
+multivariate linaer regression 
+import pandas as pd
+import matplotlib.pyplot as plt
+from sklearn.linear_model import LinearRegression
+
+# Read the CSV file
+data = pd.read_csv("/content/sample_data/multivar.csv")  # Change the file path
+
+# Extract the features (X) and target variable (Y) columns
+X = data[['X1', 'X2', 'X3']]  # Adjust column names accordingly
+y = data['Y']
+
+# Create and fit the multivariate linear regression model
+model = LinearRegression()
+model.fit(X, y)
+
+# Get the coefficients and intercept of the fitted model
+coefficients = model.coef_
+intercept = model.intercept_
+
+# Print coefficients and intercept
+print("Coefficients:", coefficients)
+print("Intercept:", intercept)
+
+# Scatter plot and fitted lines for each feature
+for column in X.columns:
+    plt.scatter(X[column], y, label="Data " + column)
+    plt.plot(X[column], coefficients[X.columns.get_loc(column)] * X[column] + intercept, label="Fitted Line " + column)
+
+plt.xlabel('Features')
+plt.ylabel('Y')
+plt.title('Multivariate Linear Regression')
+plt.legend()
+plt.show()
+
+to find correlation between x and y 
+import pandas as pd
+import matplotlib.pyplot as plt
+from sklearn.linear_model import LinearRegression
+
+# Read the CSV file
+data = pd.read_csv("/content/sample_data/multivar.csv")
+
+# Extract the features (X) and target variable (Y) columns
+X = data[['X1', 'X2', 'X3']]
+y = data['Y']
+
+# Calculate the correlation coefficients
+correlations = X.corrwith(y)
+
+# Print the correlation coefficients
+for feature, correlation in correlations.items():
+    print(f"Correlation between {feature} and Y: {correlation}")
+
+# Create and fit the multivariate linear regression model
+model = LinearRegression()
+model.fit(X, y)
+
+# Get the coefficients and intercept of the fitted model
+coefficients = model.coef_
+intercept = model.intercept_
+
+# Scatter plot and fitted lines for each feature
+for column in X.columns:
+    plt.scatter(X[column], y, label="Data " + column)
+    plt.plot(X[column], coefficients[X.columns.get_loc(column)] * X[column] + intercept, label="Fitted Line " + column)
+
+plt.xlabel('Features')
+plt.ylabel('Y')
+plt.title('Multivariate Linear Regression')
+plt.legend()
+plt.show()
+
