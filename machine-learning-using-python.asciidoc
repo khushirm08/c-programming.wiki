@@ -153,3 +153,67 @@ plt.title('Multivariate Linear Regression')
 plt.legend()
 plt.show()
 
+
+LOGISTIC REGRESSION:
+import pandas as pd
+import matplotlib.pyplot as plt
+from sklearn.model_selection import train_test_split
+from sklearn.linear_model import LogisticRegression
+
+df = pd.read_csv("/content/drive/MyDrive/lifeinsurance.csv")
+
+plt.scatter(df.age, df.bought_insurance, marker='*', color='red')
+plt.xlabel('Age')
+plt.ylabel('Bought Insurance')
+plt.title('Scatter Plot of Age vs Bought Insurance')
+
+X_train, X_test, y_train, y_test = train_test_split(df[['age']], df.bought_insurance, train_size=0.8)
+
+model = LogisticRegression()
+model.fit(X_train, y_train)
+
+X_range = pd.DataFrame({'age': [df.age.min(), df.age.max()]})
+y_pred_range = model.predict_proba(X_range)[:, 1]
+plt.plot(X_range, y_pred_range, color='blue', linewidth=2, label='Logistic Regression')
+
+
+plt.legend()
+plt.show()
+
+SVM:
+
+import pandas as pd
+import matplotlib.pyplot as plt
+from sklearn.model_selection import train_test_split
+from sklearn.svm import SVC
+
+# Load the dataset
+df = pd.read_csv("/content/drive/MyDrive/lifeinsurance.csv")
+
+# Create a scatter plot of Age vs. Bought Insurance
+plt.scatter(df.age, df.bought_insurance, marker='*', color='red')
+plt.xlabel('Age')
+plt.ylabel('Bought Insurance')
+plt.title('Scatter Plot of Age vs Bought Insurance')
+
+# Split the data into training and testing sets
+X_train, X_test, y_train, y_test = train_test_split(df[['age']], df.bought_insurance, train_size=0.8)
+
+# Create an SVM classifier
+model = SVC(kernel='linear', probability=True)  # Using a linear kernel for simplicity
+
+# Train the SVM model on the training data
+model.fit(X_train, y_train)
+
+# Define a range of ages for plotting the decision boundary
+X_range = pd.DataFrame({'age': [df.age.min(), df.age.max()]})
+
+# Predict probabilities for the range of ages
+y_pred_range = model.predict_proba(X_range)[:, 1]
+
+# Plot the decision boundary
+plt.plot(X_range, y_pred_range, color='blue', linewidth=2, label='SVM Decision Boundary')
+
+# Show the legend
+plt.legend()
+plt.show()
